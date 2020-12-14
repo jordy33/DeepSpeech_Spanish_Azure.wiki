@@ -68,23 +68,6 @@ sudo apt install make-guile
 sudo usermod -aG docker wsgi
 ```
 
-# Now Log out and login
-# Install DeepSpeech Polyglot
-```
-git clone https://github.com/DanBmh/DeepSpeech.git
-cd DeepSpeech && git checkout freezed_transfer && cd ..
-cd DeepSpeech && make Dockerfile.train && cd ..
-docker build -f DeepSpeech/Dockerfile.train -t mozilla_deepspeech DeepSpeech/
-```
-# Insert Data
-```
-git clone https://gitlab.com/Jaco-Assistant/deepspeech-polyglot.git
-```
-
-sudo usermod -aG docker wsgi
-git clone https://github.com/DanBmh/DeepSpeech.git
-sudo usermod -aG docker wsgi
-# logout from wm and loggin again
 # Clone repository
 ```
 git clone https://github.com/DanBmh/DeepSpeech.git
@@ -93,7 +76,6 @@ cd DeepSpeech && make Dockerfile.train && cd ..
 docker build -f DeepSpeech/Dockerfile.train -t mozilla_deepspeech DeepSpeech/
 git clone https://gitlab.com/Jaco-Assistant/deepspeech-polyglot.git
 docker build -t deepspeech_polyglot deepspeech-polyglot/
-./deepspeech-polyglot/run_container.sh
 ```
 # Execute container
 ```
@@ -104,10 +86,19 @@ screen
 ```
 ctrl-a d
 ```
-# or kill
+# To re attach
+```
+screen -r
+```
+# or kill (when finished)
 ```
 ctrl-a k
 ```
+### Fix Language
+```
+export LANGUAGE="es"
+```
+
 # Fix Errors
 ```
 vim /usr/local/lib/python3.6/dist-packages/pget/__init__.py
@@ -118,10 +109,7 @@ vim /usr/local/lib/python3.6/dist-packages/pget/down.py
 ```
 # line 115 fix print add parenthesis
 
-### Fix Language
-```
-export LANGUAGE="es"
-```
+
 #If you want to download the prepared data set go to build model
 
 # Download raw datase to the data_original folder
